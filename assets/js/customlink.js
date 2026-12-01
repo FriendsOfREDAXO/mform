@@ -88,8 +88,15 @@ function customlink_init_widget(element) {
             btn.append('<i class="rex-icon fa-plus" aria-hidden="true"></i>');
         } else if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg', 'bmp'].indexOf(ext) !== -1) {
             // SVG kann der Media Manager nicht verkleinern
-            const src = ext === 'svg' ? (element.attr('data-media-base') || '') + file : base + encodeURIComponent(file);
-            $('<img alt="" loading="lazy">').on('error', function () { $(this).replaceWith(badge()); }).attr('src', src).appendTo(btn);
+            const img = document.createElement('img');
+            img.alt = '';
+            img.loading = 'lazy';
+            img.addEventListener('error', function () { $(img).replaceWith(badge()); });
+            const url = new URL((ext === 'svg' ? (element.attr('data-media-base') || '') : base) + encodeURIComponent(file), window.location.href);
+            if (url.origin === window.location.origin) {
+                img.src = url.href;
+            }
+            btn.append(img);
         } else {
             btn.append(badge());
         }
