@@ -4,6 +4,10 @@
 
 Wartungsrelease. Update von 10.1.0 ohne Datenmigration, keine Breaking Changes.
 
+### Behoben
+
+- **Bild-Picker unsichtbar nach „editieren“:** Wurde ein Block über PJAX geöffnet, umschloss bootstrap-select das Feld zuerst; der Knopf des Bild-Pickers wurde dann wieder entfernt, das Feld blieb leer. Beim direkten Laden trat das nicht auf.
+
 ### Verbessert
 
 - **Bild-Picker: kompaktere Kacheln.** Die Kacheln im Auswahlfenster von `addImgPickerField()` waren zu groß (mindestens 150 px breit, drei pro Zeile in einem normalen Feld). Jetzt mindestens 84 px, also etwa vier pro Zeile, mit kleinerer Schrift für Name und Beschreibung. Die Breite lässt sich pro Projekt über die CSS-Variable `--mform-img-picker-tile` anpassen.

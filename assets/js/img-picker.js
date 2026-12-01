@@ -55,6 +55,13 @@
             enhanced.add(select);
         }
 
+        // bootstrap-select (be_style, MForm) darf dieses Feld nicht übernehmen: Nach PJAX läuft es vor dem Bild-Picker,
+        // ein späteres selectpicker('destroy') würde Knopf und Fenster wieder entfernen.
+        if (window.jQuery && window.jQuery.fn.selectpicker && window.jQuery(select).data('selectpicker')) {
+            window.jQuery(select).selectpicker('destroy');
+        }
+        select.classList.remove('selectpicker', 'bs-select-hidden');
+
         var meta = {};
         try {
             meta = JSON.parse(select.getAttribute('data-mform-img-picker') || '{}') || {};
@@ -64,6 +71,7 @@
 
         // Kopierte Items (cloneNode) bringen Wrapper, Button und Fenster schon mit – neu aufbauen
         var wrap = select.parentNode && select.parentNode.classList && select.parentNode.classList.contains('mform-img-picker')
+            && !select.parentNode.classList.contains('bootstrap-select')
             ? select.parentNode
             : null;
         if (wrap) {
