@@ -62,6 +62,39 @@ function customlink_init_widget(element) {
         previewBtn.attr('aria-disabled', canPreview ? 'false' : 'true');
     }
 
+    // Reines Medienfeld: Vorschaubild (bei anderen Dateien die Endung) links im Feld
+    function syncMediaThumb(mediaValue) {
+        const base = element.attr('data-thumb-base');
+        if (!base) return;
+
+        const file = String(mediaValue || '').trim();
+        let thumb = element.children('.mform-media-thumb');
+        if (!thumb.length) {
+            thumb = $('<span class="input-group-addon mform-media-thumb"><button type="button" class="mform-media-thumb__btn"></button></span>');
+            element.prepend(thumb);
+        }
+        const label = element.attr('data-thumb-label') || '';
+        const btn = thumb.find('button')
+            .attr({ 'aria-label': file ? file + ' – ' + label : label, title: label })
+            .off('click.mformCustomlink')
+            .on('click.mformCustomlink', function () { element.find('a.media_link').first().trigger('click'); })
+            .empty();
+
+        const ext = file.indexOf('.') >= 0 ? file.split('.').pop().toLowerCase() : '';
+        const badge = function () {
+            return $('<span class="mform-media-thumb__ext"></span>').text(ext ? ext.toUpperCase() : '?');
+        };
+        if (!file) {
+            btn.append('<i class="rex-icon fa-plus" aria-hidden="true"></i>');
+        } else if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg', 'bmp'].indexOf(ext) !== -1) {
+            // SVG kann der Media Manager nicht verkleinern
+            const src = ext === 'svg' ? (element.attr('data-media-base') || '') + file : base + encodeURIComponent(file);
+            $('<img alt="" loading="lazy">').on('error', function () { $(this).replaceWith(badge()); }).attr('src', src).appendTo(btn);
+        } else {
+            btn.append(badge());
+        }
+    }
+
     function updateActiveButton(value) {
         let v = String(value || '');
         element.find('.btn-popup').removeClass('active');
@@ -105,6 +138,7 @@ function customlink_init_widget(element) {
         element.toggleClass('is-empty', !(linkUrl && String(linkUrl).trim() !== ''));
         updateActiveButton(linkUrl);
         syncMediaPreviewButton(linkUrl);
+        syncMediaThumb(linkUrl);
         dispatchCustomLinkEvent(hidden_input, hidden_input.val(), showed_input.val());
     }
 
@@ -145,6 +179,7 @@ function customlink_init_widget(element) {
     element.toggleClass('is-empty', !(hidden_input.val() && String(hidden_input.val()).trim() !== ''));
     updateActiveButton(hidden_input.val());
     syncMediaPreviewButton(hidden_input.val());
+    syncMediaThumb(hidden_input.val());
     element.addClass('init_custom_link_widget');
 
     if (repeaterLink) {
