@@ -333,6 +333,16 @@ class rex_var_custom_link extends rex_var
             }
         }
 
+        // Reines Medienfeld: Vorschaubild, passende Symbole
+        $isOff = static fn (string $key): bool => isset($args[$key]) && 0 == $args[$key];
+        $mediaOnly = !$isOff('media') && $isOff('intern') && $isOff('external') && $isOff('mailto') && $isOff('phone') && $isOff('anchor') && '' === $ylinks;
+        $thumbData = '';
+        if ($mediaOnly && $showPreview) {
+            $thumbBase = html_entity_decode(rex_url::backendController(['rex_media_type' => 'rex_medialistbutton_preview']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $thumbData = ' data-thumb-base="' . rex_escape($thumbBase . (str_contains($thumbBase, '?') ? '&' : '?') . 'rex_media_file=') . '"'
+                . ' data-media-base="' . rex_escape(rex_url::media()) . '" data-thumb-label="' . rex_escape(rex_i18n::rawMsg('var_media_open')) . '"';
+        }
+
         $e = [];
         $e['field'] = '<input class="form-control" type="text" name="REX_LINK_NAME[' . $id . ']" value="' . rex_escape($valueName) . '" id="REX_LINK_' . $id . '_NAME" readonly="readonly" /><input type="hidden" name="' . $name . '" id="REX_LINK_' . $id . '" value="' . rex_escape($valueString) . '" />';
         $e['before'] = '<div class="rex-js-widget custom-link' . $wdgtClass . '" data-widget-id="' . $id . '">';
@@ -341,11 +351,11 @@ class rex_var_custom_link extends rex_var
         <a href="#" class="btn btn-popup media_preview_link media_preview_link--leading hidden ' . $mediaClass . '" id="mform_media_preview_' . $id . '" title="' . rex_i18n::msg('var_media_view') . '"><i class="rex-icon fa-eye"></i></a>' : '') . '
         <a href="#" class="btn btn-popup intern_link ' . $linkClass . '" id="mform_link_' . $id . '" title="' . rex_i18n::msg('var_link_open') . '"><i class="rex-icon rex-icon-open-linkmap"></i></a>
         <a href="#" class="btn btn-popup external_link ' . $externalClass . '" id="mform_extern_' . $id . '" title="' . rex_i18n::msg('var_extern_link') . '"><i class="rex-icon fa-external-link"></i></a>
-        <a href="#" class="btn btn-popup media_link ' . $mediaClass . '" id="mform_media_' . $id . '" title="' . rex_i18n::msg('var_media_open') . '"><i class="rex-icon fa-file-o"></i></a>
+        <a href="#" class="btn btn-popup media_link ' . $mediaClass . '" id="mform_media_' . $id . '" title="' . rex_i18n::msg('var_media_open') . '"><i class="rex-icon ' . ($mediaOnly ? 'fa-folder-open' : 'fa-file-o') . '"></i></a>
         <a href="#" class="btn btn-popup email_link ' . $emailClass . '" id="mform_mailto_' . $id . '" title="' . rex_i18n::msg('var_mailto_link') . '"><i class="rex-icon fa-envelope-o"></i></a>
         <a href="#" class="btn btn-popup phone_link ' . $phoneClass . '" id="mform_tel_' . $id . '" title="' . rex_i18n::msg('var_phone_link') . '"><i class="rex-icon fa-phone"></i></a>
         <a href="#" class="btn btn-popup anchor_link ' . $anchorClass . '" id="mform_anchor_' . $id . '" title="Anker zu Slice setzen"><i class="rex-icon fa-anchor"></i></a>
-        <a href="#" class="btn btn-popup delete_link ' . $class . '" id="mform_delete_' . $id . '" title="' . rex_i18n::msg('var_link_delete') . '"><i class="rex-icon rex-icon-delete-link"></i></a>
+        <a href="#" class="btn btn-popup delete_link ' . $class . '" id="mform_delete_' . $id . '" title="' . rex_i18n::msg($mediaOnly ? 'var_media_remove' : 'var_link_delete') . '"><i class="rex-icon ' . ($mediaOnly ? 'fa-trash' : 'rex-icon-delete-link') . '"></i></a>
         ';
 
         $fragment = new rex_fragment();
@@ -358,7 +368,7 @@ class rex_var_custom_link extends rex_var
 
         return str_replace(
             '<div class="input-group">',
-            '<div class="input-group custom-link" ' . $category . $types . $mediaCategory . $anchorData . ' data-extern-link-prefix="' . $externalPrefix . '" data-clang="' . rex_clang::getCurrentId() . '" data-id="' . $id . '">',
+            '<div class="input-group custom-link' . ($mediaOnly ? ' custom-link--media' : '') . '" ' . $thumbData . $category . $types . $mediaCategory . $anchorData . ' data-extern-link-prefix="' . $externalPrefix . '" data-clang="' . rex_clang::getCurrentId() . '" data-id="' . $id . '">',
             $fragment->parse('core/form/widget.php'),
         );
     }

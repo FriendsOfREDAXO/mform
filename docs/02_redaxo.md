@@ -232,7 +232,7 @@ Basiert intern auf `custom_link` und speichert den Dateinamen in `REX_VALUE[n]`.
 Gegenüber `addMediaField()` (Core-Widget) bietet es:
 
 - Typ-Einschränkung per `types`-Parameter
-- optionaler Vorschau-Button für Bild- und Videodateien
+- Vorschaubild im Feld (bei anderen Dateien die Endung) und Vorschau-Button für Bild- und Videodateien, abschaltbar mit `'preview' => 0`
 - volle Repeater-Kompatibilität
 
 ```php

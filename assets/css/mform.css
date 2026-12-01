@@ -614,6 +614,71 @@ body.rex-theme-dark .mform .mform-tabs {
     border-left-color: var(--mform-custom-link-btn-active-border);
 }
 
+/* Reines Medienfeld: Vorschaubild links, Name daneben */
+.custom-link--media > .mform-media-thumb {
+    width: 72px;
+    min-width: 72px;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    vertical-align: middle;
+}
+
+.mform-media-thumb__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 48px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--mform-border, #c5ccd6);
+    border-radius: 3px;
+    background: var(--mform-surface-alt, #f3f5f8);
+    color: var(--mform-text, #324050);
+    cursor: pointer;
+}
+
+.custom-link--media.is-empty .mform-media-thumb__btn {
+    border-style: dashed;
+}
+
+.mform-media-thumb__btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+}
+
+.mform-media-thumb__btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mform-media-thumb__ext {
+    padding: 0 6px;
+    border-radius: 3px;
+    background: #4a5058;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.custom-link--media > input.form-control[readonly],
+.custom-link--media > .input-group-btn {
+    vertical-align: middle;
+}
+
+.custom-link--media.is-empty .delete_link {
+    display: none;
+}
+
+.mform .custom-link.input-group.custom-link--media input.form-control[readonly],
+.mform .custom-link.input-group.custom-link--media .btn.btn-popup {
+    height: 56px;
+    line-height: 40px;
+}
+
 .mform .custom-link.input-group.is-empty input.form-control[readonly] {
     color: var(--mform-custom-link-empty-text);
 }

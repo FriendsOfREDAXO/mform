@@ -1081,6 +1081,9 @@ class MFormParser
                 if (isset($parameter['category']) && !isset($mediaArgs['media_category'])) {
                     $mediaArgs['media_category'] = $parameter['category'];
                 }
+                if (isset($parameter['preview'])) {
+                    $mediaArgs['preview'] = $parameter['preview'];
+                }
 
                 $html = rex_var_custom_link::getWidget($id, $inputValue . $this->varIdBracketed($item), $item->getValue(), $mediaArgs, false);
 

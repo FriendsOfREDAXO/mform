@@ -1045,6 +1045,7 @@ class MFormFlexRepeaterRenderer
                 'media' => 1,
                 'mailto' => 0,
                 'phone' => 0,
+                'anchor' => 0,
             ], $args);
         }
 

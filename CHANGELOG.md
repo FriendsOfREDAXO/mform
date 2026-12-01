@@ -1,5 +1,18 @@
 # MForm - REDAXO Addon für Modul-Input-Formulare
 
+## Version 10.2.0
+
+Feature-Release (01.12.2026). Update von 10.1.1 ohne Datenmigration, keine Breaking Changes. Das Speicherformat bleibt gleich.
+
+### Neu
+
+- **Medienfelder mit Vorschaubild:** `addMediaField()` im Flex-Repeater, `addMFormMediaField()` und – mit `MForm::useCustomLinkForClassicWidgets(true)` – `addMediaField()` zeigen das Bild direkt im Feld, bei anderen Dateien ihre Endung. Ein Klick darauf öffnet die Auswahl. Auswählen und Entfernen haben eigene Symbole (Ordner, Papierkorb), Entfernen erscheint nur bei gefülltem Feld. Mit `'preview' => 0` bleibt das Feld ohne Vorschau.
+
+### Behoben
+
+- **Anker-Knopf an Medienfeldern im Flex-Repeater:** Er gehörte nie zu Medienfeldern und ist entfernt.
+- **`addMFormMediaField()`:** Der Parameter `preview` wirkte außerhalb des Repeaters nicht.
+
 ## Version 10.1.1
 
 Wartungsrelease. Update von 10.1.0 ohne Datenmigration, keine Breaking Changes.
