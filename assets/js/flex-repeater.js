@@ -450,12 +450,24 @@
     }
 
     /**
-     * Reinen Text aus einem Feldwert holen (HTML-Tags entfernen).
-     * DOMParser erzeugt ein inaktives Dokument: nichts wird geladen oder ausgefuehrt.
+     * Reinen Text aus einem Feldwert holen (HTML-Tags entfernen, Entities dekodieren).
+     * Bewusst ohne HTML-Parser: der Wert wird nie als HTML ausgewertet.
      */
+    const HTML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '' };
     function htmlToText(value) {
-        const doc = new DOMParser().parseFromString(String(value), 'text/html');
-        return (doc.body ? doc.body.textContent || '' : '').trim();
+        return String(value)
+            .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, function (m, e) {
+                if (e[0] === '#') {
+                    const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+                    return code > 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : m;
+                }
+                const k = e.toLowerCase();
+                return Object.prototype.hasOwnProperty.call(HTML_ENTITIES, k) ? HTML_ENTITIES[k] : m;
+            })
+            .replace(/\s+/g, ' ')
+            .trim();
     }
 
     /**
