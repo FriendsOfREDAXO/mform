@@ -22,6 +22,21 @@ class rex_var_custom_link extends rex_var
     }
 
     /**
+     * Verweist der Wert auf eine Datei im Medienordner?
+     * Nur einfache Dateinamen ohne Schema und ohne Pfadanteile; bevorzugt über den Medienpool,
+     * als Rückfall eine Datei im Medienordner ohne Medienpool-Eintrag.
+     */
+    public static function isMediaValue(string $value): bool
+    {
+        if ('' === $value || str_contains($value, ':') || str_starts_with($value, '#') || str_starts_with($value, '.')
+            || $value !== basename($value) || str_contains($value, '\\')) {
+            return false;
+        }
+
+        return rex_media::get($value) instanceof rex_media || is_file(rex_path::media($value));
+    }
+
+    /**
      * @return string
      * @author Joachim Doerr
      */
@@ -29,7 +44,7 @@ class rex_var_custom_link extends rex_var
     {
         $valueString = (is_scalar($value) || null === $value) ? (string) $value : '';
         $valueName = $valueString;
-        if ('' !== $valueString && rex_media::get($valueString) instanceof rex_media) {
+        if (self::isMediaValue($valueString)) {
             // do nothing
         } elseif (false === filter_var($valueString, FILTER_VALIDATE_URL) && is_numeric($valueString)) {
             // article by plain numeric ID (e.g. "14")

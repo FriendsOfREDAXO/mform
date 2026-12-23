@@ -1,5 +1,14 @@
 # MForm - REDAXO Addon für Modul-Input-Formulare
 
+## Version 10.2.2
+
+Wartungsrelease. Update von 10.2.1 ohne Datenmigration, keine Breaking Changes.
+
+### Behoben
+
+- **Custom-Link: Dateien ohne Medienpool-Eintrag.** Seit 10.2.1 wurden Dateien im Medienordner, die nicht im Medienpool eingetragen sind, nicht mehr als Medium erkannt. Sie werden wieder als Medien-Link ausgegeben (nur einfache Dateinamen ohne Pfadangabe).
+- **Weniger Datenbankabfragen:** URLs, Artikel-Links, `mailto:`/`tel:` und Anker werden nicht mehr im Medienpool nachgeschlagen.
+
 ## Version 10.2.1
 
 Wartungsrelease. Update von 10.2.0 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
