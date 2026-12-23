@@ -469,6 +469,15 @@
      * Extrahiert einen lesbaren Titel-String aus einem Datenobjekt.
      */
     /**
+     * Reinen Text aus einem Feldwert holen (HTML-Tags entfernen).
+     * DOMParser erzeugt ein inaktives Dokument: nichts wird geladen oder ausgefuehrt.
+     */
+    function htmlToText(value) {
+        const doc = new DOMParser().parseFromString(String(value), 'text/html');
+        return (doc.body ? doc.body.textContent || '' : '').trim();
+    }
+
+    /**
      * Ueberschrift aus einer Vorlage: {n} = laufende Nummer (ab 1), {feld} = Feldwert ohne HTML.
      * Bleibt nach dem Einsetzen nichts Sinnvolles uebrig, greift die automatische Ueberschrift.
      */
@@ -481,9 +490,7 @@
             const raw = data && data[key] !== undefined && data[key] !== null ? data[key] : '';
             const value = Array.isArray(raw) ? raw.join(', ') : String(raw);
             if (!value.trim()) return '';
-            const tmp = document.createElement('div');
-            tmp.innerHTML = value;
-            const plain = (tmp.textContent || tmp.innerText || '').trim();
+            const plain = htmlToText(value);
             if (!plain) return '';
             resolvedAny = true;
             return plain.length > 55 ? plain.slice(0, 55) + '…' : plain;
@@ -498,10 +505,7 @@
         for (const key of Object.keys(data)) {
             const val = data[key];
             if (typeof val === 'string' && val.trim()) {
-                // HTML-Tags entfernen
-                const tmp = document.createElement('div');
-                tmp.innerHTML = val;
-                const text = (tmp.textContent || tmp.innerText || '').trim();
+                const text = htmlToText(val);
                 if (text) return text.length > 55 ? text.slice(0, 55) + '…' : text;
             }
         }
