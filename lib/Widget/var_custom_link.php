@@ -18,7 +18,7 @@ class rex_var_custom_link extends rex_var
     {
         $valueString = (is_scalar($value) || null === $value) ? (string) $value : '';
         $valueName = $valueString;
-        if (file_exists(rex_path::media($valueString))) {
+        if ('' !== $valueString && rex_media::get($valueString) instanceof rex_media) {
             // do nothing
         } elseif (false === filter_var($valueString, FILTER_VALIDATE_URL) && is_numeric($valueString)) {
             // article by plain numeric ID (e.g. "14")
