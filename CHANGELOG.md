@@ -2,7 +2,9 @@
 
 ## Version 9.5.5
 
-Wartungsrelease für die 9.x-Linie, Backport aus MForm 10.2.1. Update von 9.5.4 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
+Abschließendes Release der 9.x-Linie, Backport aus MForm 10.2.1. Update von 9.5.4 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
+
+**Der 9.x-Zweig wird damit beendet:** Es folgen keine weiteren 9er-Versionen, auch keine Fehlerbehebungen. Bitte auf MForm 10 umsteigen (benötigt PHP 8.4).
 
 ### Verbessert
 
