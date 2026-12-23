@@ -74,8 +74,6 @@ mform_migration_data_note = The repeater slot set above is used. The technical f
 mform_migration_data_convert = Convert data
 mform_migration_data_result = Repeater JSON (write back into the same value column)
 mform_migration_data_empty = No data converted yet.
-mform_migration_data_batch_title = Batch processing for all slices
-mform_migration_data_batch_hint = For many slices use a one-off script: read the module slices via rex_sql, pass each value through MBlockToRepeaterConverter::convertData() and write the result back. Always create a DB backup first and test on a staging copy.
 mform_migration_batch_tool = Batch migration from database
 mform_migration_batch_intro = Reads slices of a module directly from the database, converts the MBlock value in the selected slot column and can write it back on demand. Run a dry-run first, then apply only to selected slices.
 mform_migration_batch_module = Module
@@ -106,7 +104,6 @@ mform_modul_output = Modul output
 
 mform_help = Help
 mform_changelog = Changelog
-mform_github = MForm FOR – Github Repository
 
 mform_example_base_text = Text input and hidden elements
 mform_example_base_html5_inputs = HTML5 input fields [number, range, date, time, e-mail, color]
@@ -134,9 +131,8 @@ mform_example_expert_repeater_helper_api = RepeaterHelper API – filter, sort, 
 mform_example_expert_custom_link_multi = Custom link multi field [addCustomLinkMultipleField]
 mform_example_expert_template_api = Template API – registerTemplate / fromTemplate / applyTemplate
 mform_example_extended_read_only_fields = Read-only fields & hidden fields [addHiddenField]
-mform_example_expert_placeholder = Placeholder
+mform_example_extended_placeholder = Placeholder
 mform_example_extended_default_value = DefaultValue
-mform_example_extended_debug_custom_theme = Debug mode and custom theme
 mform_example_wrapper_accordion = Accordion wrapper element
 mform_example_wrapper_collapse = Collapse wrapper element
 mform_example_wrapper_collapse_checkradio = Radio-checkbox collapse wrapper element
@@ -168,7 +164,6 @@ mform_demo_renderer_parity_description = Smoke checks for parser and flex repeat
 mform_demo_renderer_parity_checks = Renderer parity: Smoke checks
 mform_demo_renderer_parity_html = Renderer parity: HTML comparison
 
-mform_github = MForm FOR – go to github
 
 mform_repeater_remove_group_confirm_msg = Remove group?
 
@@ -249,7 +244,9 @@ mform_docs_repeater = Repeater
 mform_docs_mblock_migration = Migration from MBlock
 mform_docs_templates = Templates, design tokens, fragments
 mform_docs_api_reference = API Reference
-mform_docs_fragments_output = Output with REDAXO Fragments and mfragmentmform_docs_mform_output = MFormOutput – Fluent Module Outputmform_docs_readme = README
+mform_docs_fragments_output = Output with REDAXO Fragments and mfragment
+mform_docs_mform_output = MFormOutput – Fluent Module Output
+mform_docs_readme = README
 mform_docs_security = Security
 mform_docs_toc = Table of Contents
 mform_docs_toc_filter = Filter

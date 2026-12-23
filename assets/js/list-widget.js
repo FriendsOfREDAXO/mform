@@ -462,7 +462,7 @@ function mformListRender(widget, type) {
             // Build preview URL if not provided
             if (!preview) {
                 if (mediaKind === 'video' || rawExt === 'svg' || rawExt === 'webp' || rawExt === 'avif') {
-                    preview = '/media/' + fileValue;
+                    preview = '/media/' + encodeURIComponent(fileValue);
                 } else if (mediaKind === 'image' && previewBase) {
                     preview = previewBase + encodeURIComponent(fileValue);
                 }

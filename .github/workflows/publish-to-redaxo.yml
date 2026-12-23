@@ -6,6 +6,9 @@ on:
     types:
       - published
 
+permissions:
+  contents: read
+
 jobs:
   redaxo_publish:
     # Prereleases (Beta/RC) bleiben auf GitHub, nur finale Releases gehen zu redaxo.org.

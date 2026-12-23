@@ -11,7 +11,6 @@ namespace FriendsOfRedaxo\MForm\Utils;
 use rex_article;
 use rex_article_slice;
 use rex_clang;
-use rex_path;
 use rex_url;
 use rex_media;
 use rex_media_manager;
@@ -442,7 +441,7 @@ class MFormOutputHelper
         $item['customlink_url'] = $item['link'];
 
         // Handle media files
-        if (file_exists(rex_path::media($item['link']))) {
+        if (rex_media::get($item['link']) instanceof rex_media) {
             $item['type'] = 'media';
             $item['customlink_url'] = rex_url::media($item['link']);
             $item['customlink_class'] = ' media';
