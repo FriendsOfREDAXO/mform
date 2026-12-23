@@ -8,7 +8,7 @@ Abschließendes Release der 9.x-Linie, Backport aus MForm 10.2.1. Update von 9.5
 
 ### Verbessert
 
-- **Backend-Schnittstelle für Linknamen:** Die Anzeige von Linknamen im Custom-Link-Feld nutzt jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert.
+- **Backend-Schnittstelle für Linknamen:** Die Anzeige von Linknamen im Custom-Link-Feld nutzt jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert. Benutzerkonten (REDAXO-Benutzer und YCom-Tabellen) werden nie aufgelöst.
 - **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien jetzt über den Medienpool statt über das Dateisystem.
 - **JavaScript gehärtet:** Flex-Repeater-Überschriften, Bildliste und Medienliste bauen Vorschau und Titel aus Feldwerten jetzt ohne `innerHTML` bzw. mit kodierten URLs. Der Formbuilder erzeugt IDs über `crypto.getRandomValues()`. Die GitHub-Workflows laufen mit Leserechten.
 
