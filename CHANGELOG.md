@@ -2,21 +2,12 @@
 
 ## Version 10.2.2
 
-Wartungsrelease. Update von 10.2.1 ohne Datenmigration, keine Breaking Changes.
-
-### Behoben
-
-- **Custom-Link: Dateien ohne Medienpool-Eintrag.** Seit 10.2.1 wurden Dateien im Medienordner, die nicht im Medienpool eingetragen sind, nicht mehr als Medium erkannt. Sie werden wieder als Medien-Link ausgegeben (nur einfache Dateinamen ohne Pfadangabe).
-- **Weniger Datenbankabfragen:** URLs, Artikel-Links, `mailto:`/`tel:` und Anker werden nicht mehr im Medienpool nachgeschlagen.
-
-## Version 10.2.1
-
-Wartungsrelease. Update von 10.2.0 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
+Wartungsrelease. Update von 10.2.0 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen. Enthält alle Änderungen der zurückgezogenen Version 10.2.1.
 
 ### Verbessert
 
 - **Backend-Schnittstellen vereinheitlicht:** Linknamen-Anzeige, Barrierefreiheits-Prüfung und Formbuilder-Vorschau nutzen jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert. Benutzerkonten (REDAXO-Benutzer und YCom-Tabellen) sind als Link-Ziel gesperrt und werden nie aufgelöst.
-- **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien jetzt über den Medienpool statt über das Dateisystem.
+- **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien über den Medienpool. Dateien im Medienordner ohne Medienpool-Eintrag werden weiterhin als Medium erkannt (nur einfache Dateinamen ohne Pfadangabe). URLs, Artikel-Links, `mailto:`/`tel:` und Anker werden nicht im Medienpool nachgeschlagen.
 - **JavaScript gehärtet:** Flex-Repeater-Überschriften, Bildliste und Medienliste bauen Vorschau und Titel aus Feldwerten jetzt ohne `innerHTML` bzw. mit kodierten URLs. Der Formbuilder erzeugt IDs über `crypto.getRandomValues()`. Die GitHub-Workflows laufen mit Leserechten.
 - **Übersetzungen:** Spanisch, Französisch, Portugiesisch (Brasilien) und Schwedisch sind vollständig. Die englische Sprachdatei enthielt zusammengeklebte Einträge und einen falsch benannten Schlüssel; beides ist korrigiert, ungenutzte Einträge sind entfernt.
 
