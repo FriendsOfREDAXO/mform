@@ -6,6 +6,12 @@ if (file_exists($pluginDocs)) {
     rex_dir::delete($pluginDocs);
 }
 
+// Seit 9.2.4 nicht mehr genutzte Dateien entfernen (bleiben sonst in Installation und public/assets liegen)
+foreach (['js/alpinejs.js', 'repeater.js'] as $obsoleteAsset) {
+    rex_file::delete(rex_path::addon('mform', 'assets/' . $obsoleteAsset));
+    rex_file::delete(rex_path::addonAssets('mform', $obsoleteAsset));
+}
+
 $addon = rex_addon::get('mform');
 $addon->setProperty('successmsg', '<br><strong>' . rex_i18n::msg('mform_change_message') . '</strong>');
 

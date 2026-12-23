@@ -1,5 +1,22 @@
 # MForm - REDAXO Addon für Modul-Input-Formulare
 
+## Version 10.2.1
+
+Wartungsrelease. Update von 10.2.0 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
+
+### Verbessert
+
+- **Backend-Schnittstellen vereinheitlicht:** Linknamen-Anzeige, Barrierefreiheits-Prüfung und Formbuilder-Vorschau nutzen jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert.
+- **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien jetzt über den Medienpool statt über das Dateisystem.
+- **Übersetzungen:** Spanisch, Französisch, Portugiesisch (Brasilien) und Schwedisch sind vollständig. Die englische Sprachdatei enthielt zusammengeklebte Einträge und einen falsch benannten Schlüssel; beides ist korrigiert, ungenutzte Einträge sind entfernt.
+
+### Aufgeräumt
+
+- Die nicht mehr erreichbare Seite `pages/info.php` ist entfernt.
+- Beim Update werden veraltete Asset-Dateien (`alpinejs.js`, `repeater.js`) gelöscht.
+
+Danke an Frank Hamburger für Hinweise.
+
 ## Version 10.2.0
 
 Feature-Release (01.12.2026). Update von 10.1.1 ohne Datenmigration, keine Breaking Changes. Das Speicherformat bleibt gleich.

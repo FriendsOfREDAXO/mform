@@ -2,13 +2,10 @@
 
 namespace FriendsOfREDAXO\MForm\Api;
 
-use rex;
-use rex_api_exception;
-use rex_api_function;
 use rex_api_result;
-use rex_csrf_token;
 use rex_response;
 use rex_url;
+use rex_user;
 use rex_var;
 use rex_view;
 use Throwable;
@@ -26,24 +23,16 @@ use function strlen;
  *
  * Registrierung in boot.php: rex_api_function::register('mform_builder_preview', self::class)
  */
-class BuilderPreviewApi extends rex_api_function
+class BuilderPreviewApi extends BackendApi
 {
-    protected $published = false;
+    protected bool $adminOnly = true;
+
+    protected string $csrfToken = 'mform_builder';
 
     private const MAX_CODE_LENGTH = 200000;
 
-    public function execute(): rex_api_result
+    protected function handle(rex_user $user): rex_api_result
     {
-        rex_response::cleanOutputBuffers();
-
-        $user = rex::getUser();
-        if (null === $user || !$user->isAdmin()) {
-            throw new rex_api_exception('Admin login required.');
-        }
-        if (!rex_csrf_token::factory('mform_builder')->isValid()) {
-            throw new rex_api_exception('Invalid CSRF token.');
-        }
-
         $code = \rex_request('code', 'string', '');
         $theme = \rex_request('theme', 'string', 'light');
         if ('' === trim($code) || strlen($code) > self::MAX_CODE_LENGTH) {

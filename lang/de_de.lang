@@ -105,7 +105,6 @@ mform_modul_output = Modul Ausgabe
 
 mform_help = Hilfe
 mform_changelog = Changelog
-mform_github = MForm FOR Github Repository
 
 mform_example_base_text = Text-Input- und Hidden-Elemente
 mform_example_base_html5_inputs = HTML5-Eingabefelder [Number, Range, Date, Time, E-Mail, Color]
@@ -135,7 +134,6 @@ mform_example_expert_template_api = Template-API – registerTemplate / fromTemp
 mform_example_extended_read_only_fields = Read-Only-Felder & Hidden-Felder [addHiddenField]
 mform_example_extended_placeholder = Placeholder
 mform_example_extended_default_value = DefaultValue
-mform_example_expert_debug_custom_theme = Debugmode und Custom-Theme
 mform_modal_apply = Übernehmen
 
 mform_example_wrapper_accordion = Accordion Wrapper-Element
@@ -167,7 +165,6 @@ mform_demo_renderer_parity_description = Smoke-Checks für Parser und Flex-Repea
 mform_demo_renderer_parity_checks = Renderer-Parität: Smoke-Checks
 mform_demo_renderer_parity_html = Renderer-Parität: HTML-Vergleich
 
-mform_github = MForm bei FOR - go to github
 
 mform_cl_multi_add = Link hinzufügen
 mform_cl_multi_remove = Entfernen
