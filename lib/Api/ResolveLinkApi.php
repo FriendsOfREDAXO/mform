@@ -2,7 +2,6 @@
 
 namespace FriendsOfREDAXO\MForm\Api;
 
-use rex;
 use rex_api_result;
 use rex_response;
 use rex_user;
@@ -46,8 +45,8 @@ class ResolveLinkApi extends BackendApi
 
         $table = str_replace('-', '_', strtolower($m[1]));
 
-        // Benutzerkonten (Backend und YCom) werden nie aufgelöst, auch nicht für Admins.
-        if (rex::getTable('user') === $table || str_starts_with($table, rex::getTablePrefix() . 'ycom_')) {
+        // Benutzerkonten (REDAXO und YCom) werden nie aufgelöst, auch nicht für Admins.
+        if (rex_var_custom_link::isProtectedTable($table)) {
             return false;
         }
 

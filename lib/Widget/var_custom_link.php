@@ -11,6 +11,17 @@
 class rex_var_custom_link extends rex_var
 {
     /**
+     * Tabellen mit Benutzerkonten (REDAXO-Benutzer, YCom) sind weder als Link wählbar
+     * noch werden ihre Datensätze in Linknamen aufgelöst.
+     */
+    public static function isProtectedTable(string $table): bool
+    {
+        $table = str_replace('-', '_', strtolower($table));
+
+        return rex::getTable('user') === $table || str_starts_with($table, rex::getTablePrefix() . 'ycom_');
+    }
+
+    /**
      * @return string
      * @author Joachim Doerr
      */
@@ -52,6 +63,9 @@ class rex_var_custom_link extends rex_var
     public static function getCustomLinkYFormLinkText(string $value, string $table, string $column, ?string $name = null): string
     {
         $valueName = $value;
+        if (self::isProtectedTable($table)) {
+            return $valueName;
+        }
 
         if (1 === preg_match('@(rex-.*)://(\d+)@i', $value, $matches, PREG_OFFSET_CAPTURE, 0)) {
             $matchedTable = (string) $matches[1][0];
@@ -126,6 +140,9 @@ class rex_var_custom_link extends rex_var
     public static function getCustomLinkYFormDatasetTextByColumns(string $fallbackValue, string $tableScheme, int $id, array|string|null $labelColumns = null): string
     {
         $table = str_replace('-', '_', strtolower($tableScheme));
+        if (self::isProtectedTable($table)) {
+            return $fallbackValue;
+        }
         $normalizedLabelColumns = self::normalizeLabelColumns($labelColumns);
 
         try {
@@ -236,6 +253,12 @@ class rex_var_custom_link extends rex_var
 
                 $args['ylink'][$index]['label_columns'] = self::normalizeLabelColumns($ylink['label_columns'] ?? null);
             }
+        }
+        if (isset($args['ylink']) && is_array($args['ylink'])) {
+            $args['ylink'] = array_values(array_filter(
+                $args['ylink'],
+                static fn ($ylink): bool => !is_array($ylink) || !self::isProtectedTable((string) ($ylink['table'] ?? '')),
+            ));
         }
         return $args;
     }
