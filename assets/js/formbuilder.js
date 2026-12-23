@@ -15,6 +15,15 @@
 (function () {
     'use strict';
 
+    /** Kurze eindeutige ID fuer Builder-Elemente (nur zur Zuordnung im Editor). */
+    function newUid() {
+        var bytes = new Uint8Array(4);
+        window.crypto.getRandomValues(bytes);
+        return 'fb-' + Array.prototype.map.call(bytes, function (b) {
+            return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+    }
+
     var initialised = false;
     var initialisedCanvas = null;
 
@@ -155,7 +164,7 @@
         function makeItem(type) {
             var def = TYPES[type];
             var item = {
-                uid: 'fb-' + (Math.random().toString(36).slice(2, 8)),
+                uid: newUid(),
                 id: nextId++,
                 type: type,
                 label: def.label,
@@ -244,7 +253,7 @@
         function deepCloneWithNewIds(item) {
             var copy = JSON.parse(JSON.stringify(item));
             function reId(node) {
-                node.uid = 'fb-' + (Math.random().toString(36).slice(2, 8));
+                node.uid = newUid();
                 node.id = nextId++;
                 if (node.children) node.children.forEach(reId);
             }
@@ -284,7 +293,7 @@
             var item = JSON.parse(JSON.stringify(raw));
             item.uid = (typeof item.uid === 'string' && item.uid !== '')
                 ? item.uid
-                : ('fb-' + (Math.random().toString(36).slice(2, 8)));
+                : newUid();
 
             var parsedId = parseInt(item.id, 10);
             item.id = Number.isFinite(parsedId) && parsedId > 0 ? parsedId : 1;

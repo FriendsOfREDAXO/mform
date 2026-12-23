@@ -450,16 +450,22 @@
     }
 
     /**
+     * Reinen Text aus einem Feldwert holen (HTML-Tags entfernen).
+     * DOMParser erzeugt ein inaktives Dokument: nichts wird geladen oder ausgefuehrt.
+     */
+    function htmlToText(value) {
+        const doc = new DOMParser().parseFromString(String(value), 'text/html');
+        return (doc.body ? doc.body.textContent || '' : '').trim();
+    }
+
+    /**
      * Extrahiert einen lesbaren Titel-String aus einem Datenobjekt.
      */
     function extractTitle(data, index) {
         for (const key of Object.keys(data)) {
             const val = data[key];
             if (typeof val === 'string' && val.trim()) {
-                // HTML-Tags entfernen
-                const tmp = document.createElement('div');
-                tmp.innerHTML = val;
-                const text = (tmp.textContent || tmp.innerText || '').trim();
+                const text = htmlToText(val);
                 if (text) return text.length > 55 ? text.slice(0, 55) + '…' : text;
             }
         }
