@@ -13,6 +13,7 @@ use rex_article_slice;
 use rex_clang;
 use rex_url;
 use rex_media;
+use rex_var_custom_link;
 use rex_media_manager;
 
 class MFormOutputHelper
@@ -223,7 +224,7 @@ class MFormOutputHelper
         $item['customlink_url'] = $item['link'];
 
         // Handle media files
-        if (rex_media::get($item['link']) instanceof rex_media) {
+        if (rex_var_custom_link::isMediaValue((string) $item['link'])) {
             $item['type'] = 'media';
             $item['customlink_url'] = rex_url::media($item['link']);
             $item['customlink_class'] = ' media';
