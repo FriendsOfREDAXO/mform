@@ -2,6 +2,7 @@
 
 namespace FriendsOfREDAXO\MForm\Api;
 
+use rex;
 use rex_api_result;
 use rex_response;
 use rex_user;
@@ -39,11 +40,20 @@ class ResolveLinkApi extends BackendApi
 
     private static function mayResolve(rex_user $user, string $value): bool
     {
-        if ($user->isAdmin() || 1 !== preg_match('/^(rex-[a-z0-9-]+):\/\/\d+$/i', $value, $m)) {
+        if (1 !== preg_match('/^(rex-[a-z0-9-]+):\/\/\d+$/i', $value, $m)) {
             return true;
         }
 
         $table = str_replace('-', '_', strtolower($m[1]));
+
+        // Benutzerkonten (Backend und YCom) werden nie aufgelöst, auch nicht für Admins.
+        if (rex::getTable('user') === $table || str_starts_with($table, rex::getTablePrefix() . 'ycom_')) {
+            return false;
+        }
+
+        if ($user->isAdmin()) {
+            return true;
+        }
         if (!class_exists(rex_yform_manager_table::class) || null === rex_yform_manager_table::get($table)) {
             return false;
         }
