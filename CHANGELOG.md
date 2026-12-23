@@ -2,23 +2,14 @@
 
 ## Version 9.5.6
 
-Nachtrag zu 9.5.5, Backport aus MForm 10.2.2. Update von 9.5.5 ohne Datenmigration, keine Breaking Changes. Der 9.x-Zweig ist damit abgeschlossen; bitte auf MForm 10 umsteigen.
-
-### Behoben
-
-- **Custom-Link: Dateien ohne Medienpool-Eintrag.** Seit 9.5.5 wurden Dateien im Medienordner, die nicht im Medienpool eingetragen sind, nicht mehr als Medium erkannt. Sie werden wieder als Medien-Link ausgegeben (nur einfache Dateinamen ohne Pfadangabe).
-- **Weniger Datenbankabfragen:** URLs, Artikel-Links, `mailto:`/`tel:` und Anker werden nicht mehr im Medienpool nachgeschlagen.
-
-## Version 9.5.5
-
-Abschließendes Release der 9.x-Linie, Backport aus MForm 10.2.1. Update von 9.5.4 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
+Abschließendes Release der 9.x-Linie, Backport aus MForm 10.2.2. Update von 9.5.4 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen. Enthält alle Änderungen der zurückgezogenen Version 9.5.5.
 
 **Der 9.x-Zweig wird damit beendet:** Es folgen keine weiteren 9er-Versionen, auch keine Fehlerbehebungen. Bitte auf MForm 10 umsteigen (benötigt PHP 8.4).
 
 ### Verbessert
 
 - **Backend-Schnittstelle für Linknamen:** Die Anzeige von Linknamen im Custom-Link-Feld nutzt jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert. Benutzerkonten (REDAXO-Benutzer und YCom-Tabellen) sind als Link-Ziel gesperrt und werden nie aufgelöst.
-- **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien jetzt über den Medienpool statt über das Dateisystem.
+- **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien über den Medienpool. Dateien im Medienordner ohne Medienpool-Eintrag werden weiterhin als Medium erkannt (nur einfache Dateinamen ohne Pfadangabe). URLs, Artikel-Links, `mailto:`/`tel:` und Anker werden nicht im Medienpool nachgeschlagen.
 - **JavaScript gehärtet:** Flex-Repeater-Überschriften, Bildliste und Medienliste bauen Vorschau und Titel aus Feldwerten jetzt ohne `innerHTML` bzw. mit kodierten URLs. Der Formbuilder erzeugt IDs über `crypto.getRandomValues()`. Die GitHub-Workflows laufen mit Leserechten.
 
 Danke an Frank Hamburger für Hinweise.
