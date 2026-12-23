@@ -6,7 +6,7 @@ Wartungsrelease. Update von 10.2.0 ohne Datenmigration, keine Breaking Changes. 
 
 ### Verbessert
 
-- **Backend-Schnittstellen vereinheitlicht:** Linknamen-Anzeige, Barrierefreiheits-Prüfung und Formbuilder-Vorschau nutzen jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert.
+- **Backend-Schnittstellen vereinheitlicht:** Linknamen-Anzeige, Barrierefreiheits-Prüfung und Formbuilder-Vorschau nutzen jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert. Benutzerkonten (REDAXO-Benutzer und YCom-Tabellen) werden nie aufgelöst.
 - **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien jetzt über den Medienpool statt über das Dateisystem.
 - **JavaScript gehärtet:** Flex-Repeater-Überschriften, Bildliste und Medienliste bauen Vorschau und Titel aus Feldwerten jetzt ohne `innerHTML` bzw. mit kodierten URLs. Der Formbuilder erzeugt IDs über `crypto.getRandomValues()`. Die GitHub-Workflows laufen mit Leserechten.
 - **Übersetzungen:** Spanisch, Französisch, Portugiesisch (Brasilien) und Schwedisch sind vollständig. Die englische Sprachdatei enthielt zusammengeklebte Einträge und einen falsch benannten Schlüssel; beides ist korrigiert, ungenutzte Einträge sind entfernt.
