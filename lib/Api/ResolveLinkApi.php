@@ -2,38 +2,64 @@
 
 namespace FriendsOfREDAXO\MForm\Api;
 
-use rex_api_function;
 use rex_api_result;
 use rex_response;
+use rex_user;
 use rex_var_custom_link;
+use rex_yform_manager_table;
+use rex_yform_manager_table_perm_edit;
+use rex_yform_manager_table_perm_view;
 
 /**
- * API-Endpunkt zum Auflösen eines Custom-Link-Wertes in einen Anzeigenamen.
+ * API-Endpunkt zum Auflösen eines Custom-Link-Wertes in einen Anzeigenamen
+ * (Aufruf aus customlink.js und list-widget.js).
  *
  * Registrierung in boot.php: rex_api_function::register('mform_resolve_link', self::class)
- * Aufruf: index.php?rex-api-call=mform_resolve_link&value=8
+ * Aufruf (Backend): index.php?rex-api-call=mform_resolve_link&value=8
+ *
+ * Datensätze (rex-tabelle://ID) löst er nur für YForm-Tabellen auf, für die der Benutzer
+ * Rechte hat, andere Tabellen nur für Admins. Sonst kommt der Wert unverändert zurück.
  *
  * @package FriendsOfREDAXO\MForm
  */
-class ResolveLinkApi extends rex_api_function
+class ResolveLinkApi extends BackendApi
 {
-    /** @var bool Auch im Frontend verfügbar (wird von JS aus dem Backend-Kontext aufgerufen) */
-    protected $published = true;
-
-    public function execute(): rex_api_result
+    protected function handle(rex_user $user): rex_api_result
     {
-        rex_response::cleanOutputBuffers();
-
         $value = \rex_request('value', 'string', '');
 
-        if ('' === $value) {
-            rex_response::sendJson(['text' => '']);
+        if ('' === $value || !self::mayResolve($user, $value)) {
+            rex_response::sendJson(['text' => $value]);
             exit;
         }
 
-        $text = rex_var_custom_link::getCustomLinkText($value);
-
-        rex_response::sendJson(['text' => $text]);
+        rex_response::sendJson(['text' => rex_var_custom_link::getCustomLinkText($value)]);
         exit;
+    }
+
+    private static function mayResolve(rex_user $user, string $value): bool
+    {
+        if (1 !== preg_match('/^(rex-[a-z0-9-]+):\/\/\d+$/i', $value, $m)) {
+            return true;
+        }
+
+        $table = str_replace('-', '_', strtolower($m[1]));
+
+        // Benutzerkonten (REDAXO und YCom) werden nie aufgelöst, auch nicht für Admins.
+        if (rex_var_custom_link::isProtectedTable($table)) {
+            return false;
+        }
+
+        if ($user->isAdmin()) {
+            return true;
+        }
+        if (!class_exists(rex_yform_manager_table::class) || null === rex_yform_manager_table::get($table)) {
+            return false;
+        }
+        $view = $user->getComplexPerm('yform_manager_table_view');
+        $edit = $user->getComplexPerm('yform_manager_table_edit');
+
+        return ($view instanceof rex_yform_manager_table_perm_view && $view->hasPerm($table))
+            || ($edit instanceof rex_yform_manager_table_perm_edit && $edit->hasPerm($table));
     }
 }

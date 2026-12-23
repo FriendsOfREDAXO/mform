@@ -450,16 +450,34 @@
     }
 
     /**
+     * Reinen Text aus einem Feldwert holen (HTML-Tags entfernen, Entities dekodieren).
+     * Bewusst ohne HTML-Parser: der Wert wird nie als HTML ausgewertet.
+     */
+    const HTML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '' };
+    function htmlToText(value) {
+        return String(value)
+            .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, function (m, e) {
+                if (e[0] === '#') {
+                    const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+                    return code > 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : m;
+                }
+                const k = e.toLowerCase();
+                return Object.prototype.hasOwnProperty.call(HTML_ENTITIES, k) ? HTML_ENTITIES[k] : m;
+            })
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    /**
      * Extrahiert einen lesbaren Titel-String aus einem Datenobjekt.
      */
     function extractTitle(data, index) {
         for (const key of Object.keys(data)) {
             const val = data[key];
             if (typeof val === 'string' && val.trim()) {
-                // HTML-Tags entfernen
-                const tmp = document.createElement('div');
-                tmp.innerHTML = val;
-                const text = (tmp.textContent || tmp.innerText || '').trim();
+                const text = htmlToText(val);
                 if (text) return text.length > 55 ? text.slice(0, 55) + '…' : text;
             }
         }

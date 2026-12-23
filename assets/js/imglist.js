@@ -175,12 +175,15 @@ function imglist_add_img_by_last_list_item(element) {
             if (extension === 'svg' || isVideo) {
                 url = '/media/';
             }
-            const source = isVideo ? (url + file) : (url + encodedFile);
+            const source = url + encodedFile;
             const media = isVideo
-                ? `<video playsinline autoplay muted loop class="thumbnail"><source src="${source}" type="video/${extension}"></video>`
-                : `<img class="thumbnail" src="${source}" title="${file}" />`;
+                ? $('<video playsinline autoplay muted loop class="thumbnail"></video>')
+                    .append($('<source>').attr('src', source).attr('type', 'video/' + extension))
+                : $('<img class="thumbnail">').attr('src', source).attr('title', file);
 
-            const new_li = $(`<li data-key="${i}" value="${file}" data-value="${file}" tabindex="0" role="button" aria-label="${file}">${media}</li>`);
+            const new_li = $('<li tabindex="0" role="button"></li>')
+                .attr({ 'data-key': i, value: file, 'data-value': file, 'aria-label': file })
+                .append(media);
 
             imglist_add_tooltip(element, new_li.find('img'));
             element.find('ul.thumbnail-list').append(new_li);

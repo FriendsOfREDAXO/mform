@@ -1,5 +1,19 @@
 # MForm - REDAXO Addon für Modul-Input-Formulare
 
+## Version 9.5.5
+
+Abschließendes Release der 9.x-Linie, Backport aus MForm 10.2.1. Update von 9.5.4 ohne Datenmigration, keine Breaking Changes. Ein Update wird empfohlen.
+
+**Der 9.x-Zweig wird damit beendet:** Es folgen keine weiteren 9er-Versionen, auch keine Fehlerbehebungen. Bitte auf MForm 10 umsteigen (benötigt PHP 8.4).
+
+### Verbessert
+
+- **Backend-Schnittstelle für Linknamen:** Die Anzeige von Linknamen im Custom-Link-Feld nutzt jetzt eine gemeinsame Basis mit einheitlicher Anmelde- und Rechteprüfung. Linknamen von YForm-Datensätzen werden nur noch angezeigt, wenn die Person Rechte an der Tabelle hat; sonst erscheint der Link-Wert. Benutzerkonten (REDAXO-Benutzer und YCom-Tabellen) sind als Link-Ziel gesperrt und werden nie aufgelöst.
+- **Medienerkennung über den Medienpool:** Custom-Link-Feld und Ausgabe-Helfer erkennen Medien jetzt über den Medienpool statt über das Dateisystem.
+- **JavaScript gehärtet:** Flex-Repeater-Überschriften, Bildliste und Medienliste bauen Vorschau und Titel aus Feldwerten jetzt ohne `innerHTML` bzw. mit kodierten URLs. Der Formbuilder erzeugt IDs über `crypto.getRandomValues()`. Die GitHub-Workflows laufen mit Leserechten.
+
+Danke an Frank Hamburger für Hinweise.
+
 ## Version 9.5.4
 
 Letztes Release der 9.x-Linie (05.11.2026). Backport aus MForm 10.0.6, keine Datenmigration, keine Breaking Changes. Weitere Fehlerbehebungen und neue Funktionen gibt es nur noch in MForm 10.
